@@ -51,8 +51,6 @@ export default function App() {
   const [saving, setSaving] = useState(false);
   const [saveMsg, setSaveMsg] = useState('');
 
-  const effectiveWeight = state.vitals.weight || state.patient.weight;
-
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
@@ -209,7 +207,6 @@ export default function App() {
             />
             <PrescriptionSection
               prescriptions={state.prescriptions}
-              weight={effectiveWeight}
               addPrescription={consultation.addPrescription}
               updatePrescription={consultation.updatePrescription}
               removePrescription={consultation.removePrescription}

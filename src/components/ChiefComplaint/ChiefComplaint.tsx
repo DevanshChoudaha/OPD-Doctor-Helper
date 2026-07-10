@@ -13,7 +13,7 @@ interface Props {
   setFreeComplaint: ConsultationActions['setFreeComplaint'];
 }
 
-function SegmentedComplaint({
+function ComplaintRow({
   item,
   onUpdate,
   onRemove,
@@ -22,40 +22,17 @@ function SegmentedComplaint({
   onUpdate: (patch: Partial<ComplaintItem>) => void;
   onRemove: () => void;
 }) {
-  const updateBlank = (segId: string, value: string) => {
-    const newSegments = item.segments.map(seg =>
-      seg.type === 'blank' && seg.id === segId ? { ...seg, value } : seg
-    );
-    // Rebuild text from segments
-    const text = newSegments.map(seg =>
-      seg.type === 'static' ? seg.text : (seg.value || seg.placeholder)
-    ).join('');
-    onUpdate({ segments: newSegments, text });
-  };
-
   return (
-    <div className="flex items-start gap-2 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">
-      <div className="flex-1 flex flex-wrap items-baseline gap-0.5 text-sm text-slate-800 leading-relaxed">
-        {item.segments.map((seg, i) => {
-          if (seg.type === 'static') {
-            return <span key={i}>{seg.text}</span>;
-          }
-          return (
-            <input
-              key={seg.id}
-              type="text"
-              value={seg.value}
-              placeholder={seg.placeholder}
-              onChange={e => updateBlank(seg.id, e.target.value)}
-              className="inline-block bg-white border-b-2 border-blue-400 px-1 text-sm text-blue-700 font-medium placeholder:text-blue-300 focus:outline-none focus:border-blue-600 min-w-[60px]"
-              style={{ width: `${Math.max(seg.value.length || seg.placeholder.length, 6)}ch` }}
-            />
-          );
-        })}
-      </div>
+    <div className="flex items-center gap-2 bg-blue-50 border border-blue-200 rounded-lg px-3 py-2">
+      <input
+        type="text"
+        value={item.text}
+        onChange={e => onUpdate({ text: e.target.value })}
+        className="flex-1 bg-transparent text-sm text-slate-800 focus:outline-none placeholder:text-slate-400"
+      />
       <button
         onClick={onRemove}
-        className="text-slate-400 hover:text-red-500 text-lg leading-none flex-shrink-0 mt-0.5"
+        className="text-slate-400 hover:text-red-500 text-xl leading-none flex-shrink-0"
         title="Remove"
       >
         ×
@@ -110,7 +87,7 @@ export function ChiefComplaintSection({
         {complaints.length > 0 && (
           <div className="space-y-2">
             {complaints.map(item => (
-              <SegmentedComplaint
+              <ComplaintRow
                 key={item.id}
                 item={item}
                 onUpdate={patch => updateComplaint(item.id, patch)}

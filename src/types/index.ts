@@ -60,15 +60,8 @@ export interface ExaminationData {
 
 export interface PrescriptionItem {
   id: string;
-  drugId: string;
   drugName: string;
-  formulation: string;     // e.g. "syrup 250mg/5mL"
-  calculatedDose: string;  // e.g. "6 mL"
-  frequency: string;       // e.g. "every 6 hours"
-  duration: string;        // e.g. "5 days"
-  instructions: string;    // full display string (editable)
-  weight: number;          // weight used for calculation
-  isEdited: boolean;       // true if doctor manually overrode auto-calc
+  instructions: string;
 }
 
 // ─── Visit (stored in IndexedDB) ───────────────────────────────────────────

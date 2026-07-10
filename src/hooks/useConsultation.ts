@@ -21,7 +21,7 @@ const initialPatient: PatientDetails = {
 };
 
 const initialVitals: Vitals = {
-  weight: '', temperature: '', tempUnit: 'F',
+  weight: '', temperature: '', tempUnit: 'C',
   pulse: '', rr: '', spo2: '', bp: '',
 };
 
@@ -134,7 +134,7 @@ export function useConsultation() {
   const updatePrescription = useCallback((id: string, patch: Partial<PrescriptionItem>) => {
     setState(s => ({
       ...s,
-      prescriptions: s.prescriptions.map(p => p.id === id ? { ...p, ...patch, isEdited: true } : p),
+      prescriptions: s.prescriptions.map(p => p.id === id ? { ...p, ...patch } : p),
     }));
   }, []);
 

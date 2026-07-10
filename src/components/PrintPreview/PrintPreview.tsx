@@ -68,15 +68,6 @@ function PrintContent({ state }: Props) {
             <p style={{ fontSize: '9pt', color: '#475569', margin: '2px 0 0' }}>
               {CLINIC_DETAILS.qualifications}
             </p>
-            <p style={{ fontSize: '8pt', color: '#64748b', margin: '1px 0 0' }}>
-              {CLINIC_DETAILS.regNumber}
-            </p>
-          </div>
-          <div style={{ textAlign: 'right', fontSize: '8pt', color: '#64748b' }}>
-            <p style={{ margin: 0, fontWeight: '600' }}>{CLINIC_DETAILS.clinicName}</p>
-            <p style={{ margin: 0 }}>{CLINIC_DETAILS.address}</p>
-            <p style={{ margin: 0 }}>{CLINIC_DETAILS.phone}</p>
-            <p style={{ margin: 0 }}>{CLINIC_DETAILS.timings}</p>
           </div>
         </div>
       </div>
@@ -190,9 +181,9 @@ function PrintContent({ state }: Props) {
         </div>
       </div>
 
-      {/* Footer disclaimer */}
+      {/* Footer */}
       <div style={{ marginTop: '12px', borderTop: '1px dashed #cbd5e1', paddingTop: '4px', fontSize: '7.5pt', color: '#94a3b8', textAlign: 'center' }}>
-        ⚠️ Dosing values are auto-calculated placeholders. Verify before dispensing. This prescription is computer-generated.
+        This prescription is computer-generated.
       </div>
     </div>
   );

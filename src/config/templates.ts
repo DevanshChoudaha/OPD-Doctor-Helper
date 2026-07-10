@@ -291,11 +291,6 @@ export const INVESTIGATION_CHIPS: InvestigationChip[] = [
 // ─── Clinic Letterhead (edit with real details before go-live) ──────────────
 
 export const CLINIC_DETAILS = {
-  doctorName: 'Dr. [Your Name]',
-  qualifications: 'MBBS, MD (Paediatrics)',
-  regNumber: 'Reg. No.: ________',
-  clinicName: '[Clinic Name]',
-  address: '[Clinic Address, City — PIN]',
-  phone: 'Phone: __________',
-  timings: 'OPD Timings: Mon–Sat, 10:00 AM – 1:00 PM & 5:00 PM – 8:00 PM',
+  doctorName: 'Dr. Siddharth Jhala',
+  qualifications: 'MBBS, DCH',
 };
