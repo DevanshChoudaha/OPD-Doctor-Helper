@@ -80,7 +80,7 @@ export function GrowthCharts({ state }: Props) {
           const age = calculateAge(dob, v.date);
           if (!age) return null;
           let value: number | undefined;
-          if (chartType === 'wfa') value = parseFloat(v.vitals.weight || v.prescriptions[0]?.weight?.toString() || '');
+          if (chartType === 'wfa') value = parseFloat(v.vitals.weight || '');
           if (chartType === 'lhfa') value = parseFloat(patient.height || '');
           if (chartType === 'hcfa') value = parseFloat(patient.headCircumference || '');
           if (!value || isNaN(value)) return null;
